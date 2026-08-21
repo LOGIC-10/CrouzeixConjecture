@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: >-
+  If you use this research release, please cite the corresponding archived
+  version on Zenodo.
+title: >-
+  Crouzeix Conjecture Candidate Proof, Lean 4 Formalization, and Numerical
+  Cross-Checks
+type: software
+authors:
+  - family-names: Luo
+    given-names: Qinyu
+    affiliation: ByteDance
+    email: qinyuluo123@gmail.com
+version: 0.1.0
+date-released: 2026-08-22
+repository-code: https://github.com/LOGIC-10/CrouzeixConjecture
+url: https://github.com/LOGIC-10/CrouzeixConjecture
+license: Apache-2.0
+abstract: >-
+  A research release containing a non-peer-reviewed candidate proof of the
+  finite-dimensional scalar Crouzeix conjecture, a complete Lean 4
+  formalization of the polynomial and reduced-rational endpoints including
+  sharpness, and reproducible numerical cross-checks.
+keywords:
+  - Crouzeix conjecture
+  - numerical range
+  - spectral set
+  - matrix analysis
+  - operator theory
+  - Lean 4
+  - formal verification
+  - reproducible research
