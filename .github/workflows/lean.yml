@@ -1,0 +1,35 @@
+name: Lean verification
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify release manifest
+        run: sha256sum --check MANIFEST.sha256
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          lake-package-directory: Lean
+          use-mathlib-cache: true
+      - name: Run serial reproducible verification
+        working-directory: Lean
+        run: sh verify.sh

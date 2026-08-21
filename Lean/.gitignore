@@ -1,0 +1,7 @@
+/.lake
+/.cache
+*.olean
+*.ilean
+*.c
+*.o
+*.out
