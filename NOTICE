@@ -1,0 +1,17 @@
+Crouzeix Conjecture Candidate Proof and Lean 4 Formalization
+Copyright 2026 Qinyu Luo
+
+Original software, Lean formalization source, verification scripts, workflow
+configuration, and project documentation are licensed under the Apache License
+2.0, except where a directory-level notice states otherwise.
+
+The manuscript source and compiled PDF in `paper/` are licensed under Creative
+Commons Attribution 4.0 International; see `paper/LICENSE`.
+
+This distribution includes modified source from RMT4. Its upstream authors,
+Apache License 2.0 terms, pinned revision, and local modification record are
+preserved in `Lean/RMT4/AUTHORS`, `Lean/RMT4/LICENSE`, and
+`Lean/RMT4/UPSTREAM.md`.
+
+External dependencies are not relicensed by this project. See
+`THIRD_PARTY_NOTICES.md` for the dependency and licensing boundary.

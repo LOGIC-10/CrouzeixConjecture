@@ -172,6 +172,23 @@ pdflatex -interaction=nonstopmode -halt-on-error crouzeix_theorem_proof.tex
 
 ## Licensing
 
-No project-wide open-source license is granted by this release. The vendored
-`Lean/RMT4/` material retains its own upstream license in
-`Lean/RMT4/LICENSE`.
+Original software, including the Lean formalization, Python verification
+scripts, CI workflow, and supporting project documentation, is released under
+the [Apache License 2.0](LICENSE). The manuscript source and compiled PDF in
+`paper/` are released under
+[Creative Commons Attribution 4.0 International](paper/LICENSE).
+
+Vendored and downloaded dependencies retain their own terms. In particular,
+the vendored `Lean/RMT4/` source retains its upstream Apache License 2.0, while
+the pinned `jinshanmu/CrouzeixConjecture` build dependency did not publish a
+license file at the pinned revision and is not redistributed by this archive.
+See [NOTICE](NOTICE) and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the exact boundary.
+
+## Citation and archival releases
+
+Machine-readable citation metadata is provided in
+[`CITATION.cff`](CITATION.cff). Versioned archival releases are published from
+GitHub and preserved through Zenodo. Cite the version-specific Zenodo DOI once
+assigned; the concept DOI badge will be added here after the first archive is
+created.
