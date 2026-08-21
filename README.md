@@ -1,13 +1,15 @@
-# Crouzeix conjecture candidate proof and numerical cross-checks
+# Crouzeix conjecture candidate proof, Lean 4 formalization, and cross-checks
 
 **Formal author and corresponding author:** Qinyu Luo, ByteDance  
 **AI research collaborator:** GPT-5.6 Sol Ultra (OpenAI)  
 **Correspondence:** qinyuluo123@gmail.com
 
-This directory is a self-contained research release containing:
+This research release contains:
 
 - a candidate proof of the finite-dimensional Crouzeix conjecture, in TeX
   and PDF form; and
+- a complete Lean 4 formalization of its finite-dimensional scalar polynomial
+  and reduced-rational conclusions, including sharpness; and
 - scripts and a recorded result for a three-route numerical cross-check.
 
 The repository deliberately uses the phrase **candidate proof**. Public
@@ -16,9 +18,18 @@ replace expert peer review.
 
 ## Status and scope
 
-The manuscript is a **candidate proof**. It has **not been peer reviewed**,
-and this release should not be described as an accepted or independently
-certified proof.
+The manuscript is a **candidate proof** and has **not been peer reviewed**.
+The Lean development kernel-checks a precise formal theorem and the proof term
+described below; this is stronger evidence than numerical testing, but it does
+not replace expert review of the correspondence between the manuscript and
+its formal encoding, nor does it imply journal acceptance.
+
+The main checked declaration is
+`CrouzeixFormalization.luoCrouzeixEndpoint`. It proves the sharp constant-`2`
+inequality for every positive finite dimension, every complex matrix, and
+every scalar polynomial, together with the reduced-rational statement when
+the denominator has no zero on the numerical range. The `2 x 2` nilpotent
+Jordan example formally attains the ratio `2`.
 
 The numerical cross-check evaluates three algebraically different routes on
 the same collection of examples:
@@ -55,8 +66,43 @@ logically independent experimental proofs.
   result.
 - `requirements.txt`: Python packages pinned to the versions used for the
   recorded run.
+- `Lean/`: the pinned Lean 4 project, complete source-to-proof map, explicit
+  axiom audit, reproducibility script, and vendored Riemann-mapping support.
 
-No Lean formalization is included in this release.
+See [`Lean/README.md`](Lean/README.md) for the exact formal theorem and
+dependency statement, and
+[`Lean/FORMALIZATION_MAP.md`](Lean/FORMALIZATION_MAP.md) for the line-by-line
+manuscript correspondence.
+
+## Reproduce the Lean verification
+
+The project pins Lean `v4.28.0`, Mathlib commit
+`8f9d9cff6bd728b17a24e163c9402775d9e6a365`, and the lower-level reference
+package `jinshanmu/CrouzeixConjecture` at commit
+`f9d5c8d39bece41ceedf6346ef50ad1fb393260e`. The frozen TeX source has
+SHA-256
+`9ea8adcda6fd3c57161457c69edea68794ac1560a85cfd8e1e2280c9e015b7d9`.
+
+```bash
+cd Lean
+lake update
+lake exe cache get
+sh verify.sh
+```
+
+The verification script checks the manuscript hash, rejects
+`sorry`/`admit`/custom axioms and other trust escapes, rebuilds every imported
+module, and prints the axioms of the endpoint and its critical components.
+The reported kernel dependencies are only `propext`, `Classical.choice`, and
+`Quot.sound`, the standard axioms used throughout Mathlib.
+
+The Luo endpoint does not import or invoke Jin's constant-`2` endpoint
+theorems. It does transparently reuse 168 lower-level declarations from that
+pinned package, including numerical-range convexity, simple-spectrum
+approximation, spectrum containment, and contour-calculus infrastructure. A
+second, separately exposed endpoint imports Jin's complete result as a
+cross-check; the two proof terms are not presented as infrastructure-free
+independent developments.
 
 ## Related work and provenance
 
@@ -78,9 +124,10 @@ logical independence or priority.
 
 GPT-5.6 Sol Ultra (OpenAI), accessed through Codex, made substantial
 non-author contributions through adversarial line-by-line proof auditing;
-algebraic, Fourier-sign, boundary, and extremal-case checks; construction and
-execution of the numerical cross-checks; literature and provenance
-verification; and English-language release preparation. Current
+Lean 4 formalization and red-team dependency auditing; algebraic,
+Fourier-sign, boundary, and extremal-case checks; construction and execution
+of the numerical cross-checks; literature and provenance verification; and
+English-language release preparation. Current
 Preprints.org/MDPI authorship rules do not permit an AI system to be entered
 in formal author metadata because it cannot approve the submitted version or
 assume accountability. Qinyu Luo reviewed the outputs, made the final
@@ -122,3 +169,9 @@ cd paper
 pdflatex -interaction=nonstopmode -halt-on-error crouzeix_theorem_proof.tex
 pdflatex -interaction=nonstopmode -halt-on-error crouzeix_theorem_proof.tex
 ```
+
+## Licensing
+
+No project-wide open-source license is granted by this release. The vendored
+`Lean/RMT4/` material retains its own upstream license in
+`Lean/RMT4/LICENSE`.

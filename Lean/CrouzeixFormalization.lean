@@ -1,0 +1,40 @@
+import CrouzeixFormalization.Spec
+import CrouzeixFormalization.MatrixFoundations
+import CrouzeixFormalization.NumericalRangeTopology
+import CrouzeixFormalization.NumericalRangeConvexity
+import CrouzeixFormalization.RationalFunctionalCalculus
+import CrouzeixFormalization.OuterApproximation
+import CrouzeixFormalization.SupportingGeometry
+import CrouzeixFormalization.RegularConvexGeometry
+import CrouzeixFormalization.FiniteBlaschke
+import CrouzeixFormalization.BlaschkeFiberPolynomial
+import CrouzeixFormalization.BoundaryKernelFoundations
+import CrouzeixFormalization.AccretiveKernel
+import CrouzeixFormalization.BoundaryFiberKernel
+import CrouzeixFormalization.SOSAlgebra
+import CrouzeixFormalization.SingularPair
+import CrouzeixFormalization.SingularPairExistence
+import CrouzeixFormalization.Telescoping
+import CrouzeixFormalization.CircleFourier
+import CrouzeixFormalization.RemainderFourier
+import CrouzeixFormalization.Recurrence
+import CrouzeixFormalization.BetaRecurrence
+import CrouzeixFormalization.RecurrenceAssembly
+import CrouzeixFormalization.FixedDomainAssembly
+import CrouzeixFormalization.SchurApproximation
+import CrouzeixFormalization.SchurFunctionalCalculus
+import CrouzeixFormalization.RationalSeriesBridge
+import CrouzeixFormalization.CauchyCircleCalculus
+import CrouzeixFormalization.Sharpness
+import CrouzeixFormalization.LuoEndpoint
+import CrouzeixFormalization.IndependentEndpointBridge
+import CrouzeixFormalization.FinalTheorems
+
+/-!
+# Full formalization of Luo's Crouzeix candidate proof
+
+The import graph is intentionally explicit.  A module is added here only after
+it is placeholder-free and kernel-checks under the pinned toolchain.  The
+Luo-specific endpoint and the pinned independent endpoint remain separate
+theorem dependencies and are both exposed by `FinalTheorems`.
+-/
