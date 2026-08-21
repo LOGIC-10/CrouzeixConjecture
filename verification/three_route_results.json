@@ -1,0 +1,278 @@
+{
+  "examples": [
+    {
+      "boundary_sup": 0.9090909090909091,
+      "crouzeix_ratio": 2.0,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.8181818181818181,
+      "max_identity_residuals": {
+        "dutch": 2.1066711277180345e-13,
+        "local": 3.197454417050414e-14,
+        "shanmu": 4.163557751763393e-13
+      },
+      "name": "J2_exact_collar_1e-01",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.8181818181818181,
+        "local": 1.8181818181818181,
+        "shanmu_auxiliary": 1.8181818181897234,
+        "shanmu_target": 1.8181818181818181
+      },
+      "value_spread_including_shanmu_auxiliary": 7.905232024540965e-12
+    },
+    {
+      "boundary_sup": 0.8264462809917354,
+      "crouzeix_ratio": 2.0000000000000004,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.6528925619834713,
+      "max_identity_residuals": {
+        "dutch": 9.220894733584224e-14,
+        "local": 3.0310069672000495e-14,
+        "shanmu": 1.2815405440508971e-11
+      },
+      "name": "J3_square_collar_1e-01",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.6528925619834713,
+        "local": 1.6528925619834713,
+        "shanmu_auxiliary": 1.652892561997844,
+        "shanmu_target": 1.6528925619834713
+      },
+      "value_spread_including_shanmu_auxiliary": 1.4372725232192352e-11
+    },
+    {
+      "boundary_sup": 0.9900990099009901,
+      "crouzeix_ratio": 2.0,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.9801980198019802,
+      "max_identity_residuals": {
+        "dutch": 3.395643404401893e-14,
+        "local": 4.2188608531273446e-14,
+        "shanmu": 2.270379974179889e-13
+      },
+      "name": "J2_exact_collar_1e-02",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.9801980198019802,
+        "local": 1.9801980198019802,
+        "shanmu_auxiliary": 1.9801980198092386,
+        "shanmu_target": 1.9801980198019802
+      },
+      "value_spread_including_shanmu_auxiliary": 7.2584160903943484e-12
+    },
+    {
+      "boundary_sup": 0.9802960494069208,
+      "crouzeix_ratio": 2.0000000000000004,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.960592098813842,
+      "max_identity_residuals": {
+        "dutch": 1.1351842649549593e-13,
+        "local": 2.1539198646547335e-14,
+        "shanmu": 1.3776233146943425e-11
+      },
+      "name": "J3_square_collar_1e-02",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.960592098813842,
+        "local": 1.960592098813842,
+        "shanmu_auxiliary": 1.9605920988282155,
+        "shanmu_target": 1.960592098813842
+      },
+      "value_spread_including_shanmu_auxiliary": 1.4373391366007127e-11
+    },
+    {
+      "boundary_sup": 0.9990009990009991,
+      "crouzeix_ratio": 2.0,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.9980019980019983,
+      "max_identity_residuals": {
+        "dutch": 2.118507289995569e-13,
+        "local": 4.152299979759571e-14,
+        "shanmu": 9.50259764817802e-13
+      },
+      "name": "J2_exact_collar_1e-03",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.9980019980019983,
+        "local": 1.9980019980019983,
+        "shanmu_auxiliary": 1.9980019980026804,
+        "shanmu_target": 1.9980019980019983
+      },
+      "value_spread_including_shanmu_auxiliary": 6.821210263296962e-13
+    },
+    {
+      "boundary_sup": 0.9980029960049943,
+      "crouzeix_ratio": 2.0000000000000004,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.996005992009989,
+      "max_identity_residuals": {
+        "dutch": 2.2027400794812621e-13,
+        "local": 2.0540223578697077e-14,
+        "shanmu": 6.489326636440456e-11
+      },
+      "name": "J3_square_collar_1e-03",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.996005992009989,
+        "local": 1.996005992009989,
+        "shanmu_auxiliary": 1.996005992011894,
+        "shanmu_target": 1.996005992009989
+      },
+      "value_spread_including_shanmu_auxiliary": 1.9049206656518436e-12
+    },
+    {
+      "boundary_sup": 0.9981585372101216,
+      "crouzeix_ratio": 1.9972574630504976,
+      "direct_value_spread": 2.220446049250313e-16,
+      "domain_normalized_norm": 1.9935795877504832,
+      "max_identity_residuals": {
+        "dutch": 3.197861857228362e-15,
+        "local": 2.1278407212763913e-15,
+        "shanmu": 3.142178114859188e-13
+      },
+      "name": "J2_blaschke_nonzero",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.9935795877504834,
+        "local": 1.9935795877504832,
+        "shanmu_auxiliary": 1.993579735867662,
+        "shanmu_target": 1.9935795877504832
+      },
+      "value_spread_including_shanmu_auxiliary": 1.481171787443003e-07
+    },
+    {
+      "boundary_sup": 0.9960574376350948,
+      "crouzeix_ratio": 1.999810115124491,
+      "direct_value_spread": 2.220446049250313e-16,
+      "domain_normalized_norm": 1.9919257390276444,
+      "max_identity_residuals": {
+        "dutch": 3.4877726380052506e-15,
+        "local": 2.5903866925344753e-15,
+        "shanmu": 6.101627309010903e-12
+      },
+      "name": "J3_blaschke_nonzero",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.9919257390276446,
+        "local": 1.9919257390276444,
+        "shanmu_auxiliary": 1.9919257406577187,
+        "shanmu_target": 1.9919257390276444
+      },
+      "value_spread_including_shanmu_auxiliary": 1.6300742977648497e-09
+    },
+    {
+      "boundary_sup": 0.9985544334093291,
+      "crouzeix_ratio": 1.9976890657288937,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.9948012731569276,
+      "max_identity_residuals": {
+        "dutch": 1.5847559612947256e-14,
+        "local": 2.6586525906800153e-15,
+        "shanmu": 2.1670363302744718e-10
+      },
+      "name": "J2_simple_spectrum_perturbation",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.9948012731569276,
+        "local": 1.9948012731569276,
+        "shanmu_auxiliary": 1.9948012731569276,
+        "shanmu_target": 1.9948012731569276
+      },
+      "value_spread_including_shanmu_auxiliary": 0.0
+    },
+    {
+      "boundary_sup": 0.9974438805313385,
+      "crouzeix_ratio": 1.9989384325302153,
+      "direct_value_spread": 0.0,
+      "domain_normalized_norm": 1.993828907086169,
+      "max_identity_residuals": {
+        "dutch": 3.1947502489591837e-15,
+        "local": 1.8507832156089224e-15,
+        "shanmu": 3.636260618068198e-11
+      },
+      "name": "J3_simple_spectrum_perturbation",
+      "passed": true,
+      "route_pass": {
+        "dutch": true,
+        "local": true,
+        "shanmu": true
+      },
+      "route_values": {
+        "dutch": 1.993828907086169,
+        "local": 1.993828907086169,
+        "shanmu_auxiliary": 1.993828907860093,
+        "shanmu_target": 1.993828907086169
+      },
+      "value_spread_including_shanmu_auxiliary": 7.739240359683208e-10
+    }
+  ],
+  "interpretation": {
+    "does_not_prove": "Universal quantification, all powers, exact integrals, outer-domain limits, or logical independence of the shared double-layer input.",
+    "supports": "Agreement of three different algebraic completion certificates on the same exact and near-extremal data."
+  },
+  "settings": {
+    "boundary_samples": 4096,
+    "powers": 8,
+    "quadrature": 2048,
+    "tolerance": 1e-09
+  },
+  "sources": {
+    "dutch": {
+      "paper": "Lorist--Schwenninger, arXiv:2608.03841v2"
+    },
+    "local": {
+      "file": "../paper/crouzeix_theorem_proof.tex",
+      "sha256": "9ea8adcda6fd3c57161457c69edea68794ac1560a85cfd8e1e2280c9e015b7d9"
+    },
+    "shanmu": {
+      "repository_commit": "f9d5c8d39bece41ceedf6346ef50ad1fb393260e",
+      "tex_sha256": "27f77d75a02faa39a613e18a6b52f3548195b73ceee4996ced38f54319a00315"
+    }
+  },
+  "status": "PASS"
+}

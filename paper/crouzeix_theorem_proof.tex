@@ -1,0 +1,651 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dd}{\,d}
+
+\title{The Sharp Numerical-Range Spectral-Set Inequality}
+\author{Qinyu Luo\thanks{Corresponding author: \texttt{qinyuluo123@gmail.com}}\\
+\small ByteDance, Building 1, Dazhongsi Square,\\
+\small No. A18 North Third Ring Road West, Haidian District,\\
+\small Beijing 100098, China\\[0.5em]
+\small\textit{AI research collaborator: GPT-5.6 Sol Ultra (OpenAI)}}
+\date{August 21, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We give a proof of the finite-dimensional scalar form of Crouzeix's
+conjecture: for every complex matrix $A$ and every rational function $r$
+whose poles lie off the numerical range $W(A)$,
+\[
+  \|r(A)\|_2\leq 2\max_{z\in W(A)}|r(z)|.
+\]
+The argument first treats real-analytic strictly convex outer domains.  It
+combines a positive normalized operator-valued double-layer kernel,
+conjugate Cauchy companions for all powers of finite Blaschke products,
+Fourier cancellation, and a bounded-sequence recurrence that excludes a
+singular value larger than $2$.  Schur approximation and a convex outer
+approximation then yield the polynomial and rational statements.
+\end{abstract}
+
+The theorem below is the sharp constant-$2$ assertion conjectured by
+Crouzeix~\cite{Crouzeix2004}.  Crouzeix later obtained the dimension-free
+bound $11.08$~\cite{Crouzeix2007}, and the previously published general bound
+is $1+\sqrt2$, due to Crouzeix and Palencia~\cite{CrouzeixPalencia2017}.
+Two contemporaneous preprints also claim the sharp bound, by
+Jin~\cite{Jin2026} and by Lorist and Schwenninger~\cite{LoristSchwenninger2026}.
+The present proof is stated only for scalar-valued functions and
+finite-dimensional matrices.
+
+\begin{theorem}
+Let $A\in\C^{n\times n}$, and let
+\[
+ W(A)=\{x^*Ax:x\in\C^n,\ \|x\|_2=1\}.
+\]
+Then every complex polynomial $p$ satisfies
+\[
+ \|p(A)\|_2\leq 2\max_{z\in W(A)}|p(z)|.
+\]
+The same inequality holds for every rational function whose poles
+lie off $W(A)$.  Thus $W(A)$, which is compact in finite dimensions,
+is a $2$-spectral set for $A$.
+\end{theorem}
+
+\begin{proof}
+We first prove the inequality with $W(A)$ replaced by a particularly
+regular convex neighborhood.  Let $\Omega$ be a bounded convex domain
+with real-analytic strictly convex boundary, and assume that
+$W(A)\Subset\Omega$.  We shall prove
+\begin{equation}\label{eq:fixed-domain-bound}
+ \|h(A)\|_2\leq 2\|h\|_{\infty,\Omega}
+ \qquad(h\in H^\infty(\Omega)).
+\end{equation}
+
+The conjugate-Cauchy and positive double-layer framework used below
+originates in Delyon and Delyon~\cite{DelyonDelyon1999} and was developed for
+convex spectral sets and numerical-range functional calculus
+in~\cite{BadeaCrouzeixDelyon2006,Crouzeix2007,CrouzeixPalencia2017}.  For a
+clarification of the symmetrized mechanism and a recent systematic treatment
+of the double-layer potential, see
+\cite{RansfordSchwenninger2018,SchwenningerDeVries2025}.  The finite-fiber
+kernel and the all-powers recurrence below are the forms used in the present
+argument.
+
+We use counterclockwise orientation on $\partial\Omega$.  At
+$\zeta\in\partial\Omega$, let $n(\zeta)$ be the outward unit normal,
+regarded as a complex number, and let $ds$ denote arclength.  Thus
+\begin{equation}\label{eq:normal-tangent}
+ d\zeta=i n(\zeta)\,ds.
+\end{equation}
+For a function $u$ analytic on a neighborhood of
+$\overline\Omega$, define its conjugate Cauchy transform by
+\begin{equation}\label{eq:Gamma-definition}
+ (\Gamma u)(z)=\frac{1}{2\pi i}
+ \int_{\partial\Omega}
+ \frac{\overline{u(\zeta)}}{\zeta-z}\,d\zeta,
+ \qquad z\in\Omega.
+\end{equation}
+
+We next establish the boundary kernel that drives the proof.  Let
+$\phi:\Omega\to\D$ be a conformal map.  Real-analyticity of the
+boundary and Schwarz reflection imply that $\phi$ extends
+conformally across $\partial\Omega$~\cite[Ch.~3]{Pommerenke1992}.  Let
+\begin{equation}\label{eq:inner-f}
+ f=B\circ\phi,
+\end{equation}
+where $B$ is a nonconstant finite Blaschke product.  Thus $f$ is
+analytic on a neighborhood of $\overline\Omega$ and $|f|=1$ on
+$\partial\Omega$.  If $\zeta=\zeta(s)$ is an arclength
+parametrization and $f(\zeta(s))=e^{it(s)}$, then
+\begin{equation}\label{eq:kappa-definition}
+ \kappa(\zeta):=t'(s)>0,
+ \qquad
+ f'(\zeta)n(\zeta)=f(\zeta)\kappa(\zeta).
+\end{equation}
+Indeed, a finite Blaschke product restricts to an
+orientation-preserving covering of the unit circle.  In particular,
+all boundary solutions of $f(\zeta)=\alpha$, $\alpha\in\T$, are
+simple.
+
+For $\alpha\in\T$, put
+\begin{equation}\label{eq:K-definition}
+ K_\alpha(z)=
+ \sum_{\substack{\zeta\in\partial\Omega\\f(\zeta)=\alpha}}
+ \frac{n(\zeta)}{\kappa(\zeta)(\zeta-z)}.
+\end{equation}
+This kernel has positive real part at $A$.  In fact, convexity gives
+\[
+ \RePart\!\bigl(\overline{n(\zeta)}
+                  (\zeta I-A)\bigr)\succ0,
+\]
+because $W(A)\Subset\Omega$.  If $T$ is strictly accretive, then
+\begin{equation}\label{eq:inverse-accretive}
+ \RePart(T^{-1})=T^{-*}(\RePart T)T^{-1}\succeq0.
+\end{equation}
+Since
+\[
+ n(\zeta)(\zeta I-A)^{-1}
+ =\bigl(\overline{n(\zeta)}(\zeta I-A)\bigr)^{-1},
+\]
+we obtain
+\begin{equation}\label{eq:K-positive}
+ H_\alpha:=\RePart K_\alpha(A)\succeq0.
+\end{equation}
+
+Let $dm(\alpha)=dt/(2\pi)$ be normalized arclength measure on
+$\T$.  The change of variables $\alpha=f(\zeta)$ and
+\eqref{eq:kappa-definition} give $dt=\kappa(\zeta)ds$ on every
+sheet of the boundary covering.  Hence, for $m\geq0$,
+\begin{align}
+ \int_{\T}\alpha^mK_\alpha(z)\,dm(\alpha)
+ &=\frac{1}{2\pi}\int_{\partial\Omega}
+   \frac{f(\zeta)^m n(\zeta)}{\zeta-z}\,ds \notag\\
+ &=\frac{1}{2\pi i}\int_{\partial\Omega}
+   \frac{f(\zeta)^m}{\zeta-z}\,d\zeta
+ =f(z)^m,                                             \label{eq:K-positive-moments}
+\end{align}
+and, for $m\geq1$,
+\begin{equation}\label{eq:K-negative-moments}
+ \int_{\T}\overline\alpha^{\,m}K_\alpha(z)\,dm(\alpha)
+ =\frac{1}{2\pi i}\int_{\partial\Omega}
+   \frac{\overline{f(\zeta)^m}}{\zeta-z}\,d\zeta
+ =:g_m(z),
+\end{equation}
+where $g_m=\Gamma(f^m)$.  These identities may be evaluated at
+$A$, since all functions involved are analytic on a neighborhood of
+$\spec(A)$.  If $F=f(A)$ and $G_m=g_m(A)$, they yield
+\begin{equation}\label{eq:H-moments}
+ \int_{\T}H_\alpha\,dm(\alpha)=I,
+ \qquad
+ \int_{\T}\alpha^mH_\alpha\,dm(\alpha)
+ =\frac{F^m+G_m^*}{2}\quad(m\geq1).
+\end{equation}
+
+The positivity in \eqref{eq:K-positive} and the first identity in
+\eqref{eq:H-moments} imply
+\begin{equation}\label{eq:symmetrized-bound}
+ \|F^m+G_m^*\|_2\leq2\qquad(m\geq1).
+\end{equation}
+To see this directly, for unit vectors $u,v$ use
+positivity first in the pointwise inequality
+$|v^*H_\alpha u|^2\leq(v^*H_\alpha v)(u^*H_\alpha u)$, and then use
+Cauchy--Schwarz in $L^2(dm)$ to obtain
+\[
+ \left|v^*\!\left(\int_{\T}\alpha^mH_\alpha\,dm\right)u\right|
+ \leq
+ \left(\int_{\T}v^*H_\alpha v\,dm\right)^{1/2}
+ \left(\int_{\T}u^*H_\alpha u\,dm\right)^{1/2}=1.
+\]
+The same scalar argument, with $A$ replaced by any $z\in\Omega$,
+gives
+\begin{equation}\label{eq:g-uniform-bound}
+ |f(z)^m+\overline{g_m(z)}|\leq2,
+ \qquad
+ \|g_m\|_{\infty,\Omega}\leq3
+ \quad(m\geq1).
+\end{equation}
+
+We need one more consequence of the same kernel.  Define
+\begin{equation}\label{eq:P-R-C-definitions}
+ P_\alpha(z)=\frac{1}{1-\overline\alpha f(z)},
+ \qquad
+ R_\alpha(z)=P_\alpha(z)-K_\alpha(z),
+ \qquad
+ C_\alpha=\alpha I-F.
+\end{equation}
+The principal part of $P_\alpha$ at a boundary solution
+$f(\zeta)=\alpha$ is
+\[
+ \frac{n(\zeta)}{\kappa(\zeta)(\zeta-z)},
+\]
+by \eqref{eq:kappa-definition}.  Thus the apparent boundary poles
+cancel and $R_\alpha$ is analytic across $\partial\Omega$.
+Furthermore,
+\[
+ P_\alpha(z)=\sum_{m\geq0}\overline\alpha^{\,m}f(z)^m
+ \qquad(z\in\Omega).
+\]
+Comparing its Fourier coefficients with
+\eqref{eq:K-positive-moments}--\eqref{eq:K-negative-moments} gives
+\begin{align}
+ \int_{\T}\alpha^mR_\alpha(z)\,dm(\alpha)&=0
+ &&(m\geq0),                                        \label{eq:R-nonpositive-moments}\\
+ \int_{\T}\overline\alpha^{\,m}R_\alpha(z)\,dm(\alpha)&=-g_m(z)
+ &&(m\geq1).                                        \label{eq:R-positive-moments}
+\end{align}
+Only these Fourier-coefficient identities will be used; therefore no
+pointwise convergence of a Fourier series is required.
+
+Since $I-\overline\alpha F=\overline\alpha C_\alpha$, we have
+$P_\alpha(A)=\alpha C_\alpha^{-1}$.  Here $C_\alpha$ is invertible:
+the spectral mapping theorem and the maximum principle give
+$\spec(F)=f(\spec(A))\subset\D$.  A direct multiplication shows
+\begin{equation}\label{eq:congruence-P}
+ C_\alpha^*\RePart(P_\alpha(A))C_\alpha
+ =I-\RePart(\overline\alpha F).
+\end{equation}
+Using $P_\alpha=K_\alpha+R_\alpha$, we therefore obtain the exact
+decomposition
+\begin{equation}\label{eq:SOS-decomposition}
+ E_\alpha:=I-\RePart(\overline\alpha F)
+ =Q_\alpha+C_\alpha^*\RePart(R_\alpha(A))C_\alpha,
+ \qquad
+ Q_\alpha:=C_\alpha^*H_\alpha C_\alpha\succeq0.
+\end{equation}
+
+We now prove that every $f$ of the form \eqref{eq:inner-f} satisfies
+$\|f(A)\|_2\leq2$.  Suppose, to the contrary, that
+\begin{equation}\label{eq:lambda-assumption}
+ \lambda:=\|F\|_2>2.
+\end{equation}
+Choose unit singular vectors $x,y$ such that
+\begin{equation}\label{eq:singular-pair}
+ Fx=\lambda y,
+ \qquad
+ F^*y=\lambda x.
+\end{equation}
+For every function $h$ analytic on $\Omega$, put
+\[
+ \tau(h)=x^*h(A)x.
+\]
+Because $h(A)$ commutes with $F$, \eqref{eq:singular-pair} gives
+\begin{equation}\label{eq:state-and-cross-identities}
+ y^*h(A)y=\tau(h),
+ \qquad
+ x^*h(A)y=\frac{1}{\lambda}\tau(fh).
+\end{equation}
+Indeed,
+\[
+ y^*h(A)y
+ =\lambda^{-2}x^*F^*h(A)Fx
+ =\lambda^{-2}x^*F^*Fh(A)x
+ =x^*h(A)x,
+\]
+and the second equality follows from $y=Fx/\lambda$.
+
+For $m\geq1$, define the real numbers
+\begin{equation}\label{eq:beta-definition}
+ \beta_m=\RePart\tau(f^mg_m).
+\end{equation}
+They are bounded uniformly in $m$.  To make this completely
+explicit, choose a positively oriented contour
+$\gamma\Subset\Omega$ of winding number one around $\spec(A)$.
+The holomorphic functional calculus gives
+\begin{equation}\label{eq:apriori-calculus-bound}
+ \|h(A)\|_2
+ \leq M\|h\|_{\infty,\Omega},
+ \qquad
+ M:=\frac{\operatorname{length}(\gamma)}{2\pi}
+       \max_{z\in\gamma}\|(zI-A)^{-1}\|_2<\infty.
+\end{equation}
+Consequently, by \eqref{eq:g-uniform-bound},
+\begin{equation}\label{eq:beta-uniform-bound}
+ |\beta_m|
+ \leq\|(f^mg_m)(A)\|_2
+ \leq3M
+ \qquad(m\geq1).
+\end{equation}
+
+The case $m=1$ of \eqref{eq:symmetrized-bound}, together with
+\eqref{eq:state-and-cross-identities}, gives
+\begin{align}
+ 2
+ &\geq\RePart\bigl(y^*(F+G_1^*)x\bigr) \notag\\
+ &=\lambda+\frac{1}{\lambda}\RePart\tau(fg_1)
+ =\lambda+\frac{\beta_1}{\lambda}.
+                                                               \label{eq:initial-beta}
+\end{align}
+Thus
+\begin{equation}\label{eq:beta-one-bound}
+ \beta_1\leq-\lambda(\lambda-2)<1.
+\end{equation}
+
+Fix an integer $N\geq1$ and, for $\alpha\in\T$, set
+\begin{equation}\label{eq:vN-definition}
+ v_N(\alpha)=x+
+ \sum_{j=1}^{N}\overline\alpha^{\,j}F^{j-1}y.
+\end{equation}
+The sum telescopes after multiplication by $C_\alpha$:
+\begin{equation}\label{eq:wN-definition}
+ w_N(\alpha):=C_\alpha v_N(\alpha)
+ =\alpha x-(\lambda-1)y-
+  \overline\alpha^{\,N}F^Ny.
+\end{equation}
+Fourier orthogonality also gives the exact identity
+\begin{equation}\label{eq:E-average}
+ \int_{\T}v_N(\alpha)^*E_\alpha v_N(\alpha)\,dm(\alpha)
+ =2-\lambda.
+\end{equation}
+For completeness, the mean of $\|v_N\|_2^2$ is
+\[
+ 1+\sum_{k=0}^{N-1}\|F^ky\|_2^2,
+\]
+whereas the mean of
+$\overline\alpha v_N^*Fv_N$ is
+\[
+ \lambda+\sum_{k=1}^{N-1}\|F^ky\|_2^2.
+\]
+Their difference is precisely $2-\lambda$.
+
+Applying the positive decomposition \eqref{eq:SOS-decomposition} to
+$v_N$ and using \eqref{eq:E-average}, we find
+\begin{equation}\label{eq:positive-remainder-comparison}
+ 2-\lambda\geq
+ \int_{\T}w_N(\alpha)^*
+  \RePart(R_\alpha(A))w_N(\alpha)\,dm(\alpha).
+\end{equation}
+Put $d=\lambda-1$.  The three Fourier exponents occurring in
+$w_N$ are $1,0,-N$.  Expanding the right-hand side and using
+\eqref{eq:R-nonpositive-moments}--\eqref{eq:R-positive-moments}
+shows that the only nonzero pairings are
+\begin{align}
+ \int_{\T}w_N^*R_\alpha(A)w_N\,dm
+ &=d\,x^*G_1y
+   +x^*G_{N+1}F^Ny
+   -d\,y^*G_NF^Ny.                                  \label{eq:three-pairings}
+\end{align}
+By \eqref{eq:state-and-cross-identities}, the real part of
+\eqref{eq:three-pairings} equals
+\begin{equation}\label{eq:remainder-beta-form}
+ \frac{\lambda-1}{\lambda}\beta_1
+ +\frac{1}{\lambda}\beta_{N+1}
+ -(\lambda-1)\beta_N.
+\end{equation}
+It follows from \eqref{eq:positive-remainder-comparison} that
+\begin{equation}\label{eq:beta-recurrence}
+ \boxed{\quad
+ \beta_{N+1}
+ \leq-\lambda(\lambda-2)-(\lambda-1)\beta_1
+      +\lambda(\lambda-1)\beta_N
+ \quad}\qquad(N\geq1).
+\end{equation}
+
+This recurrence contradicts the uniform bound
+\eqref{eq:beta-uniform-bound}.  Indeed, set
+\[
+ q=\lambda(\lambda-1)>1,
+ \qquad
+ c=-\lambda(\lambda-2)-(\lambda-1)\beta_1,
+\]
+and define $U_1=\beta_1$ and $U_{N+1}=c+qU_N$.
+Induction in \eqref{eq:beta-recurrence} gives $\beta_N\leq U_N$.
+If
+\[
+ s=-\frac{c}{q-1}
+\]
+is the fixed point of this affine recurrence, then
+\begin{equation}\label{eq:fixed-point-sign}
+ (q-1)(\beta_1-s)
+ =\lambda(\lambda-2)(\beta_1-1)<0
+\end{equation}
+by \eqref{eq:lambda-assumption} and
+\eqref{eq:beta-one-bound}.  Therefore
+\[
+ U_N=s+q^{N-1}(\beta_1-s)\longrightarrow-\infty.
+\]
+For large $N$ this gives $\beta_N<-3M$, contradicting
+\eqref{eq:beta-uniform-bound}.  The contradiction proves
+\begin{equation}\label{eq:finite-inner-bound}
+ \|(B\circ\phi)(A)\|_2\leq2
+\end{equation}
+for every finite Blaschke product $B$.
+The assertion is immediate for a constant unimodular $B$.
+
+We now pass from finite Blaschke products to all bounded analytic
+functions.  We record the elementary approximation argument.  If
+$q:\D\to\overline\D$ is analytic, apply the Schur algorithm
+\cite{Schur1917}
+\[
+ q_0=q,
+ \qquad
+ \gamma_j=q_j(0),
+ \qquad
+ q_{j+1}(z)=
+ \frac{q_j(z)-\gamma_j}
+      {z(1-\overline{\gamma_j}q_j(z))}.
+\]
+As long as $|\gamma_j|<1$, Schwarz's lemma shows that $q_{j+1}$ is
+again a Schur function.  At a chosen level $N$, replace $q_N$ by a
+unimodular constant and reverse the recursion by
+\begin{equation}\label{eq:reverse-Schur}
+ b_j(z)=\frac{\gamma_j+zb_{j+1}(z)}
+              {1+\overline{\gamma_j}zb_{j+1}(z)}.
+\end{equation}
+The resulting $b_0$ is a finite Blaschke product.  Each reverse step
+in \eqref{eq:reverse-Schur} raises by one the order of vanishing of
+the difference from the original Schur iterate.  Hence
+$b_0-q=O(z^N)$.  Since $|b_0-q|\leq2$, the generalized Schwarz lemma
+even gives
+\[
+ |b_0(z)-q(z)|\leq2|z|^N.
+\]
+If a Schur parameter is unimodular, the algorithm has already
+terminated in a finite Blaschke product.  We have thus proved that
+finite Blaschke products are locally uniformly dense in the Schur
+class.
+
+Given $h\in H^\infty(\Omega)$ with
+$\|h\|_{\infty,\Omega}\leq1$, apply this approximation to
+$q=h\circ\phi^{-1}$.  If $B_j\to q$ locally uniformly on $\D$, then
+$B_j\circ\phi\to h$ locally uniformly on $\Omega$.  A Cauchy
+integral over a fixed contour surrounding $\spec(A)$ gives
+\[
+ (B_j\circ\phi)(A)\longrightarrow h(A).
+\]
+Passing to the limit in \eqref{eq:finite-inner-bound} proves
+\eqref{eq:fixed-domain-bound}.
+
+It remains to let the regular convex domains approach $W(A)$.  By the
+Toeplitz--Hausdorff theorem~\cite{Toeplitz1918,Hausdorff1919}, $W(A)$ is
+convex.  The standard compression proof recalls that, in dimension at most
+two, the numerical range is a (possibly degenerate) elliptical
+disk~\cite{Murnaghan1932}; it therefore contains the segment joining any two
+prescribed points of $W(A)$.  Compactness follows from continuity on the unit
+sphere.  We briefly justify the needed geometric approximation.  For the
+support-function and curvature-measure facts used below, see
+\cite[Chs.~1 and~4]{Schneider2014}.  For any compact
+convex set $K\subset\C$, its support function
+\[
+ h_K(\theta)=\max_{z\in K}\RePart(e^{-i\theta}z)
+\]
+is continuous and the distribution $h_K+h_K''$ is a nonnegative
+measure.  Convolve $h_K$ with a periodic Poisson kernel, add its
+uniform approximation error, and then add a positive constant tending
+to zero.  The resulting real-analytic support functions $h_j$ satisfy
+\[
+ h_j>h_K,
+ \qquad
+ h_j+h_j''>0,
+ \qquad
+ h_j\longrightarrow h_K\quad\text{uniformly}.
+\]
+The curves
+\[
+ \zeta_j(\theta)=e^{i\theta}
+   \bigl(h_j(\theta)+ih_j'(\theta)\bigr)
+\]
+bound real-analytic strictly convex domains $\Omega_j$ with
+$K\Subset\Omega_j$, and $\overline\Omega_j\to K$ in Hausdorff
+distance.
+
+Apply this construction to $K=W(A)$.  From
+\eqref{eq:fixed-domain-bound},
+\[
+ \|p(A)\|_2\leq2\max_{z\in\overline\Omega_j}|p(z)|.
+\]
+Because $p$ is continuous and
+$\overline\Omega_j\to W(A)$ in Hausdorff distance, the right-hand
+side tends to
+$2\max_{z\in W(A)}|p(z)|$.  This proves the theorem.
+
+Finally, if $r$ is rational and has no pole on $W(A)$, choose the
+domains $\Omega_j$ above sufficiently close to $W(A)$ that they
+contain no pole of $r$.  Applying \eqref{eq:fixed-domain-bound}
+directly to $r$ on each $\Omega_j$ and then taking the same
+Hausdorff limit gives
+\[
+ \|r(A)\|_2\leq2\max_{z\in W(A)}|r(z)|.
+\]
+This proves the stated spectral-set formulation as well.
+\end{proof}
+
+\paragraph{Sharpness.}
+The constant cannot be reduced.  For
+\[
+ A=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+ \qquad p(z)=z,
+\]
+the numerical range is the closed disk of radius $1/2$ centered at the
+origin, whereas $\|p(A)\|_2=\|A\|_2=1$.  Thus the ratio in the theorem is
+exactly $2$.
+
+\section*{Author Contributions}
+Qinyu Luo: conceptualization, methodology, formal analysis, writing---original
+draft, writing---review and editing, validation, supervision, and project
+administration.  The author approved the final manuscript and accepts full
+responsibility for all of its contents.
+
+\section*{AI Assistance and Contribution Statement}
+GPT-5.6 Sol Ultra (OpenAI), accessed through Codex, served as an AI research
+collaborator.  It made substantial non-author contributions through
+adversarial line-by-line proof auditing; algebraic, Fourier-sign, boundary,
+and extremal-case checks; design and execution of three-route numerical
+cross-checks; literature and provenance verification; and English-language
+editing and release preparation.  In accordance with current publication
+ethics rules, the AI system is not entered in the formal author metadata: it
+cannot approve the submitted version, hold copyright, or assume legal and
+scholarly accountability.  Qinyu Luo reviewed the outputs, made the final
+decisions, and assumes complete responsibility for the manuscript.
+
+\section*{Acknowledgments}
+The author acknowledges the substantial research assistance provided by
+OpenAI Codex using GPT-5.6 Sol with the Ultra reasoning setting.  All
+AI-assisted output was reviewed and edited by the author.
+
+\section*{Data and Code Availability}
+The manuscript source, compiled PDF, numerical cross-check scripts, and a
+machine-readable record of the reported computations are available in the
+\href{https://github.com/LOGIC-10/CrouzeixConjecture}{public GitHub
+repository}.  The computations are finite-precision falsification tests and
+are not a formal proof.
+
+\section*{Funding}
+The author received no external funding for this work.
+
+\section*{Conflicts of Interest}
+The author declares no conflict of interest.  The views expressed are those
+of the author and do not necessarily represent ByteDance.
+
+\begin{thebibliography}{99}
+
+\bibitem{Crouzeix2004}
+M.~Crouzeix,
+Bounds for analytical functions of matrices,
+\emph{Integral Equations Operator Theory} \textbf{48} (2004), 461--477.
+\url{https://doi.org/10.1007/s00020-002-1188-6}
+
+\bibitem{Crouzeix2007}
+M.~Crouzeix,
+Numerical range and functional calculus in Hilbert space,
+\emph{J. Funct. Anal.} \textbf{244} (2007), no.~2, 668--690.
+\url{https://doi.org/10.1016/j.jfa.2006.10.013}
+
+\bibitem{DelyonDelyon1999}
+B.~Delyon and F.~Delyon,
+Generalization of von Neumann's spectral sets and integral representation of
+operators,
+\emph{Bull. Soc. Math. France} \textbf{127} (1999), no.~1, 25--41.
+\url{https://doi.org/10.24033/bsmf.2340}
+
+\bibitem{BadeaCrouzeixDelyon2006}
+C.~Badea, M.~Crouzeix, and B.~Delyon,
+Convex domains and $K$-spectral sets,
+\emph{Math. Z.} \textbf{252} (2006), no.~2, 345--365.
+\url{https://doi.org/10.1007/s00209-005-0857-y}
+
+\bibitem{CrouzeixPalencia2017}
+M.~Crouzeix and C.~Palencia,
+The numerical range is a $(1+\sqrt2)$-spectral set,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{38} (2017), 649--655.
+\url{https://doi.org/10.1137/17M1116672}
+
+\bibitem{RansfordSchwenninger2018}
+T.~Ransford and F.~L.~Schwenninger,
+Remarks on the Crouzeix--Palencia proof that the numerical range is a
+$(1+\sqrt2)$-spectral set,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{39} (2018), no.~1, 342--345.
+\url{https://doi.org/10.1137/17M1143757}
+
+\bibitem{SchwenningerDeVries2025}
+F.~L.~Schwenninger and J.~de Vries,
+The double-layer potential for spectral constants revisited,
+\emph{Integral Equations Operator Theory} \textbf{97} (2025), Article~13.
+\url{https://doi.org/10.1007/s00020-025-02800-2}
+
+\bibitem{Pommerenke1992}
+C.~Pommerenke,
+\emph{Boundary Behaviour of Conformal Maps},
+Grundlehren der mathematischen Wissenschaften 299, Springer, Berlin, 1992.
+\url{https://doi.org/10.1007/978-3-662-02770-7}
+
+\bibitem{Schur1917}
+I.~Schur,
+{\"U}ber Potenzreihen, die im Innern des Einheitskreises beschr{\"a}nkt
+sind. I,
+\emph{J. Reine Angew. Math.} \textbf{147} (1917), 205--232.
+\url{https://doi.org/10.1515/crll.1917.147.205}
+
+\bibitem{Toeplitz1918}
+O.~Toeplitz,
+Das algebraische Analogon zu einem Satze von Fej{\'e}r,
+\emph{Math. Z.} \textbf{2} (1918), 187--197.
+\url{https://doi.org/10.1007/BF01212904}
+
+\bibitem{Hausdorff1919}
+F.~Hausdorff,
+Der Wertvorrat einer Bilinearform,
+\emph{Math. Z.} \textbf{3} (1919), 314--316.
+\url{https://doi.org/10.1007/BF01292610}
+
+\bibitem{Murnaghan1932}
+F.~D.~Murnaghan,
+On the field of values of a square matrix,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{18} (1932), no.~3, 246--248.
+\url{https://doi.org/10.1073/pnas.18.3.246}
+
+\bibitem{Schneider2014}
+R.~Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed.,
+Encyclopedia of Mathematics and its Applications 151,
+Cambridge University Press, Cambridge, 2014.
+\url{https://doi.org/10.1017/CBO9781139003858}
+
+\bibitem{Jin2026}
+S.~Jin,
+The numerical range is a $2$-spectral set,
+\emph{Preprints} 2026, 202607.1919, version 4.
+\url{https://doi.org/10.20944/preprints202607.1919.v4}
+
+\bibitem{LoristSchwenninger2026}
+E.~Lorist and F.~L.~Schwenninger,
+A solution to Crouzeix's conjecture,
+arXiv:2608.03841v2 (2026).
+\url{https://arxiv.org/abs/2608.03841}
+
+\end{thebibliography}
+
+\end{document}

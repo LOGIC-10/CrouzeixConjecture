@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+tmp/
+__pycache__/
+*.py[cod]
+
+# LaTeX build by-products (the released PDF remains tracked).
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Locally reproduced numerical reports.
+verification/reproduced_results*.json
