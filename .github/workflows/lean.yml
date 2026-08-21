@@ -2,6 +2,8 @@ name: Lean verification
 
 on:
   push:
+    branches:
+      - main
   pull_request:
   workflow_dispatch:
 
@@ -18,6 +20,8 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
+      - name: Verify release manifest
+        run: sha256sum --check MANIFEST.sha256
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false

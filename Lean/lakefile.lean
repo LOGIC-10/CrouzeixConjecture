@@ -22,6 +22,8 @@ require «crouzeix-conjecture» from git
   "https://github.com/jinshanmu/CrouzeixConjecture.git" @
   "f9d5c8d39bece41ceedf6346ef50ad1fb393260e" / "Lean"
 
+lean_lib RMT4
+
 @[default_target]
 lean_lib CrouzeixFormalization
 
