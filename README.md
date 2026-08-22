@@ -4,6 +4,8 @@
 **AI research collaborator:** GPT-5.6 Sol Ultra (OpenAI)  
 **Correspondence:** qinyuluo123@gmail.com
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22052522.svg)](https://doi.org/10.5281/zenodo.22052522)
+
 This research release contains:
 
 - a candidate proof of the finite-dimensional Crouzeix conjecture, in TeX
@@ -189,6 +191,14 @@ See [NOTICE](NOTICE) and
 
 Machine-readable citation metadata is provided in
 [`CITATION.cff`](CITATION.cff). Versioned archival releases are published from
-GitHub and preserved through Zenodo. Cite the version-specific Zenodo DOI once
-assigned; the concept DOI badge will be added here after the first archive is
-created.
+GitHub and preserved through Zenodo.
+
+- Release `v0.1.0`:
+  [GitHub](https://github.com/LOGIC-10/CrouzeixConjecture/releases/tag/v0.1.0)
+- Version-specific DOI:
+  [10.5281/zenodo.22052523](https://doi.org/10.5281/zenodo.22052523)
+- Concept DOI for all versions:
+  [10.5281/zenodo.22052522](https://doi.org/10.5281/zenodo.22052522)
+
+For reproducible citation of the archived files, cite the version-specific
+DOI. Use the concept DOI when referring to the project across all versions.
