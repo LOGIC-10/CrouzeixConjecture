@@ -2,7 +2,7 @@
 
 **Formal author and corresponding author:** Qinyu Luo, ByteDance  
 **AI research collaborator:** GPT-5.6 Sol Ultra (OpenAI)  
-**Correspondence:** qinyuluo123@gmail.com
+**Correspondence:** qinyuluo123@gmail.com; luoqinyu@bytedance.com
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22052522.svg)](https://doi.org/10.5281/zenodo.22052522)
 
